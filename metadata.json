@@ -1,0 +1,8 @@
+{
+  "name": "Student Nation",
+  "description": "The complete digital ecosystem for students. Access study materials, map out career paths, challenge peers in the arena, manage student life, organize sports tournaments, trade in the marketplace, and get real-time help in the Gemini AI Hub.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

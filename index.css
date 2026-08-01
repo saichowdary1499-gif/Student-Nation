@@ -1,0 +1,603 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* ==========================================
+   GEN-Z EDUCATIONAL & 3D DESIGN SYSTEM
+   Default (Dark Mode): Deep Obsidian, Electric Cyan, Cyber Violet
+   ========================================== */
+:root {
+  color-scheme: dark;
+  --bg-primary: #090D16;
+  --bg-secondary: #0F1626;
+  --bg-card: #141C2E;
+  --bg-card-elevated: #1B263E;
+  --bg-hover: #22304E;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(0, 240, 255, 0.4);
+  
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  
+  --accent-cyan: #00F0FF;
+  --accent-violet: #8B5CF6;
+  --accent-blue: #3B82F6;
+  --accent-emerald: #10B981;
+  --accent-coral: #FF3D71;
+
+  --header-bg: rgba(9, 13, 22, 0.85);
+  --sidebar-bg: #0C121E;
+}
+
+/* ==========================================
+   LIGHT ACADEMIC MODE THEME OVERRIDES
+   ========================================== */
+.light-theme, :root.light-theme {
+  color-scheme: light;
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #F1F5F9;
+  --bg-card: #FFFFFF;
+  --bg-card-elevated: #FFFFFF;
+  --bg-hover: #E2E8F0;
+  --border-color: rgba(15, 23, 42, 0.12);
+  --border-glow: rgba(37, 99, 235, 0.3);
+
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+
+  --header-bg: rgba(255, 255, 255, 0.95);
+  --sidebar-bg: #FFFFFF;
+}
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Base Body Theme Handling */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.light-theme body, body.light-theme {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+.light-theme .min-h-screen {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+/* Header & Sidebar Light Mode rules */
+.light-theme header {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-bottom-color: #E2E8F0 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+}
+
+.light-theme aside {
+  background-color: #FFFFFF !important;
+  border-right-color: #E2E8F0 !important;
+}
+
+/* Cards & Modals Light Mode Overrides */
+.light-theme .glass-card-genz,
+.light-theme .glass-panel {
+  background: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  color: #0F172A !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
+}
+
+.light-theme .bg-slate-900,
+.light-theme .bg-slate-950,
+.light-theme .bg-\[\#0B1220\],
+.light-theme .bg-\[\#0D162B\],
+.light-theme .bg-\[\#0F172A\] {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  border-color: #E2E8F0 !important;
+}
+
+.light-theme h1, 
+.light-theme h2, 
+.light-theme h3, 
+.light-theme h4 {
+  color: #0F172A !important;
+}
+
+.light-theme p {
+  color: #334155 !important;
+}
+
+/* Form inputs light mode */
+input, select, textarea {
+  background-color: rgba(15, 22, 38, 0.9);
+  color: #F8FAFC;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+}
+
+.light-theme input, 
+.light-theme select, 
+.light-theme textarea {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+}
+
+.light-theme input:focus, 
+.light-theme select:focus, 
+.light-theme textarea:focus {
+  border-color: #2563EB !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2) !important;
+}
+
+/* ==========================================
+   STUDENT POWER BACKGROUND IMAGE OVERLAY
+   ========================================== */
+.student-power-bg-overlay {
+  position: fixed;
+  inset: 0;
+  background-image: url('/assets/student_power_bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 0;
+  filter: contrast(110%) brightness(90%);
+}
+
+.light-theme .student-power-bg-overlay {
+  opacity: 0.07;
+  filter: contrast(100%) brightness(125%);
+}
+
+/* ==========================================
+   3D CIRCLE CARDS & ORBITING RING ANIMATIONS
+   ========================================== */
+@keyframes spinOrbit {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-spin-orbit {
+  animation: spinOrbit 14s linear infinite;
+}
+
+@keyframes spinOrbitReverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.animate-spin-orbit-reverse {
+  animation: spinOrbitReverse 18s linear infinite;
+}
+
+.circle-card-3d {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: rgba(19, 28, 46, 0.85);
+  backdrop-filter: blur(16px);
+  border: 2px solid rgba(0, 240, 255, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 240, 255, 0.25), inset 0 0 15px rgba(0, 240, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  cursor: pointer;
+}
+
+.circle-card-3d:hover {
+  transform: translateY(-6px) scale(1.08) rotateX(10deg);
+  border-color: rgba(0, 240, 255, 0.8);
+  box-shadow: 0 20px 40px rgba(0, 240, 255, 0.4), inset 0 0 25px rgba(0, 240, 255, 0.3);
+}
+
+.light-theme .circle-card-3d {
+  background: #FFFFFF !important;
+  border-color: rgba(37, 99, 235, 0.3) !important;
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.15) !important;
+  color: #0F172A !important;
+}
+
+.light-theme .circle-card-3d:hover {
+  border-color: #2563EB !important;
+  box-shadow: 0 15px 35px rgba(37, 99, 235, 0.3) !important;
+}
+
+/* ==========================================
+   3D & GLASSMORPHISM UTILITY CLASSES
+   ========================================== */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* 3D Glassmorphism Cards */
+.glass-card-genz {
+  background: rgba(19, 28, 46, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.glass-card-genz:hover {
+  border-color: rgba(0, 240, 255, 0.35);
+  box-shadow: 0 20px 45px -15px rgba(0, 240, 255, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  transform: translateY(-4px) scale(1.01);
+}
+
+/* Text Gradients */
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #00F0FF 0%, #3B82F6 50%, #8B5CF6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-emerald {
+  background: linear-gradient(135deg, #00E676 0%, #00B0FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glowing Elements */
+.glow-cyan {
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.3);
+}
+
+.glow-purple {
+  box-shadow: 0 0 25px rgba(139, 92, 246, 0.35);
+}
+
+.glow-emerald {
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.35);
+}
+
+/* 3D Animations */
+@keyframes float3D {
+  0%, 100% {
+    transform: translateY(0px) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotateX(2deg) rotateY(-2deg);
+  }
+}
+
+.animate-float-3d {
+  animation: float3D 6s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s infinite ease-in-out;
+}
+
+/* ==========================================
+   MAC-STYLE PAGE SHIFT TRANSITIONS
+   ========================================== */
+@keyframes macSlideInRight {
+  0% {
+    transform: translateX(100%) scale(0.92);
+    opacity: 0;
+    filter: blur(8px);
+  }
+  60% {
+    transform: translateX(-2%) scale(1.01);
+    opacity: 0.9;
+    filter: blur(0px);
+  }
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+@keyframes macSlideOutLeft {
+  0% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    transform: translateX(-100%) scale(0.92);
+    opacity: 0;
+    filter: blur(8px);
+  }
+}
+
+@keyframes macFadeScale {
+  0% {
+    transform: scale(0.94) translateY(16px);
+    opacity: 0;
+    filter: blur(6px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+.mac-page-enter {
+  animation: macSlideInRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mac-page-exit {
+  animation: macSlideOutLeft 0.4s cubic-bezier(0.55, 0, 1, 0.45) both;
+}
+
+.mac-fade-scale {
+  animation: macFadeScale 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ==========================================
+   FLOATING PARTICLES & AMBIENT FX
+   ========================================== */
+@keyframes floatParticle {
+  0% {
+    transform: translateY(100vh) rotate(0deg) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(80vh) rotate(36deg) scale(1);
+  }
+  90% {
+    opacity: 0.6;
+    transform: translateY(-5vh) rotate(324deg) scale(0.8);
+  }
+  100% {
+    transform: translateY(-10vh) rotate(360deg) scale(0);
+    opacity: 0;
+  }
+}
+
+.floating-particle {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform, opacity;
+}
+
+.floating-particle:nth-child(1) {
+  width: 6px; height: 6px;
+  background: rgba(0, 240, 255, 0.4);
+  left: 10%;
+  animation: floatParticle 16s linear infinite;
+  animation-delay: 0s;
+}
+
+.floating-particle:nth-child(2) {
+  width: 4px; height: 4px;
+  background: rgba(139, 92, 246, 0.5);
+  left: 25%;
+  animation: floatParticle 20s linear infinite;
+  animation-delay: -4s;
+}
+
+.floating-particle:nth-child(3) {
+  width: 8px; height: 8px;
+  background: rgba(16, 185, 129, 0.35);
+  left: 55%;
+  animation: floatParticle 18s linear infinite;
+  animation-delay: -8s;
+}
+
+.floating-particle:nth-child(4) {
+  width: 5px; height: 5px;
+  background: rgba(59, 130, 246, 0.45);
+  left: 75%;
+  animation: floatParticle 22s linear infinite;
+  animation-delay: -3s;
+}
+
+.floating-particle:nth-child(5) {
+  width: 3px; height: 3px;
+  background: rgba(255, 61, 113, 0.3);
+  left: 90%;
+  animation: floatParticle 14s linear infinite;
+  animation-delay: -7s;
+}
+
+.floating-particle:nth-child(6) {
+  width: 7px; height: 7px;
+  background: rgba(0, 240, 255, 0.25);
+  left: 40%;
+  animation: floatParticle 24s linear infinite;
+  animation-delay: -11s;
+}
+
+.light-theme .floating-particle {
+  opacity: 0.3 !important;
+}
+
+/* ==========================================
+   ENHANCED ORBITAL RING ANIMATIONS
+   ========================================== */
+@keyframes orbitDash {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -440; }
+}
+
+@keyframes orbitPulse {
+  0%, 100% { 
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% { 
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.orbital-ring {
+  position: absolute;
+  border: 2px dashed rgba(0, 240, 255, 0.15);
+  border-radius: 50%;
+  animation: spinOrbit 20s linear infinite;
+  pointer-events: none;
+}
+
+.orbital-ring-inner {
+  width: 200px;
+  height: 200px;
+  border-color: rgba(0, 240, 255, 0.2);
+  animation-duration: 16s;
+}
+
+.orbital-ring-outer {
+  width: 300px;
+  height: 300px;
+  border-color: rgba(139, 92, 246, 0.15);
+  animation-direction: reverse;
+  animation-duration: 24s;
+}
+
+.orbital-ring-glow {
+  width: 250px;
+  height: 250px;
+  border: 2px solid transparent;
+  border-top-color: rgba(0, 240, 255, 0.5);
+  border-right-color: rgba(139, 92, 246, 0.3);
+  animation-duration: 12s;
+  filter: blur(1px);
+}
+
+/* Orbit dot on the ring */
+.orbital-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  animation: orbitPulse 3s ease-in-out infinite;
+}
+
+.light-theme .orbital-ring {
+  border-color: rgba(37, 99, 235, 0.12) !important;
+}
+
+.light-theme .orbital-ring-glow {
+  border-top-color: rgba(37, 99, 235, 0.3) !important;
+  border-right-color: rgba(139, 92, 246, 0.2) !important;
+}
+
+.light-theme .orbital-dot {
+  background: #2563EB !important;
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.5) !important;
+}
+
+/* ==========================================
+   STAT COUNTER CARD ANIMATIONS
+   ========================================== */
+@keyframes countUp {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes shimmerGlow {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.stat-card-animated {
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card-animated::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 240, 255, 0.06) 50%, transparent 100%);
+  animation: shimmerGlow 4s ease-in-out infinite;
+}
+
+.light-theme .stat-card-animated::after {
+  background: linear-gradient(90deg, transparent 0%, rgba(37, 99, 235, 0.04) 50%, transparent 100%) !important;
+}
+
+/* ==========================================
+   HERO SECTION GRADIENT MESH
+   ========================================== */
+@keyframes gradientMesh {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.gradient-mesh-bg {
+  background: linear-gradient(-45deg, 
+    rgba(0, 240, 255, 0.08), 
+    rgba(139, 92, 246, 0.06), 
+    rgba(16, 185, 129, 0.08), 
+    rgba(59, 130, 246, 0.06)
+  );
+  background-size: 400% 400%;
+  animation: gradientMesh 15s ease infinite;
+}
+
+.light-theme .gradient-mesh-bg {
+  background: linear-gradient(-45deg,
+    rgba(37, 99, 235, 0.04),
+    rgba(139, 92, 246, 0.03),
+    rgba(16, 185, 129, 0.04),
+    rgba(59, 130, 246, 0.03)
+  ) !important;
+  background-size: 400% 400% !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00F0FF;
+}
